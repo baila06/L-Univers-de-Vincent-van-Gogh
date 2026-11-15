@@ -655,7 +655,7 @@ function decouperMots(el, vite) {
   mots.forEach((m, i) => {
     const s = document.createElement('span');
     s.className = 'mot' + (vite ? ' vite' : '');
-    s.style.setProperty('--i', i);
+    s.style.animationDelay = vite ? (i * 6) + 'ms' : (1300 + i * 34) + 'ms';
     s.textContent = m;
     visuel.appendChild(s);
     if (i < mots.length - 1) visuel.appendChild(document.createTextNode(' '));
