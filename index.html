@@ -81,7 +81,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -206,18 +206,20 @@
         <h3 id="titre-resa" data-fr="Réserver ma place" data-en="Book my seat">Réserver ma place</h3>
 
         <label for="resa-nom" data-fr="Nom et prénom" data-en="Full name">Nom et prénom</label>
-        <input type="text" id="resa-nom" name="nom" required aria-required="true" autocomplete="name"
+        <input type="text" id="resa-nom" name="nom" required autocomplete="name"
                data-ph-fr="Ex : Camille Dupont" data-ph-en="E.g. Camille Dupont" placeholder="Ex : Camille Dupont">
 
         <label for="resa-email" data-fr="Adresse e-mail" data-en="Email address">Adresse e-mail</label>
-        <input type="email" id="resa-email" name="email" required aria-required="true" autocomplete="email" inputmode="email"
+        <input type="email" id="resa-email" name="email" required autocomplete="email" inputmode="email"
                data-ph-fr="camille@exemple.fr" data-ph-en="camille@example.com" placeholder="camille@exemple.fr">
 
         <label for="resa-creneau" data-fr="Créneau" data-en="Time slot">Créneau</label>
-        <select id="resa-creneau" name="creneau" required aria-required="true"></select>
+        <select id="resa-creneau" name="creneau" required>
+          <option value="" data-fr="Choisissez un créneau" data-en="Choose a time slot">Choisissez un créneau</option>
+        </select>
 
         <label for="resa-places" data-fr="Nombre de places (6 max.)" data-en="Number of seats (6 max.)">Nombre de places (6 max.)</label>
-        <input type="number" id="resa-places" name="places" min="1" max="6" value="1" required aria-required="true" inputmode="numeric">
+        <input type="number" id="resa-places" name="places" min="1" max="6" value="1" required inputmode="numeric">
 
         <button type="submit" class="btn-resa" aria-describedby="resa-demo" data-fr="Confirmer la réservation" data-en="Confirm booking">Confirmer la réservation</button>
         <p class="resa-msg" id="resa-msg" role="status" aria-live="polite"></p>
@@ -239,16 +241,16 @@
         <p data-fr="Au cœur du quartier des musées, sur les bords de Seine. Métro Solférino (ligne 12) ou RER C Musée d'Orsay."
            data-en="In the heart of Paris's museum district, on the banks of the Seine. Metro Solférino (line 12) or RER C Musée d'Orsay.">Au cœur du quartier des musées, sur les bords de Seine. Métro Solférino (ligne 12) ou RER C Musée d'Orsay.</p>
         <a class="plan-lien" target="_blank" rel="noopener"
-           href="https://www.openstreetmap.org/?mlat=48.8600&mlon=2.3266#map=17/48.8600/2.3266"
+           href="https://www.openstreetmap.org/?mlat=48.8600&amp;mlon=2.3266#map=17/48.8600/2.3266"
            ><span data-fr="Ouvrir la carte en grand" data-en="Open the full map">Ouvrir la carte en grand</span><span class="sr-only" data-fr=" (nouvel onglet)" data-en=" (opens in a new tab)"> (nouvel onglet)</span></a>
       </div>
       <div class="plan-carte">
         <span class="onde" aria-hidden="true"></span><span class="onde o2" aria-hidden="true"></span>
         <div class="pin" aria-hidden="true">
-          <svg viewBox="0 0 40 56" focusable="false"><path d="M20 2C10 2 2 10 2 20c0 13 18 34 18 34s18-21 18-34C38 10 30 2 20 2z" fill="#e0453a" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="7" fill="#fff"/></svg>
+          <svg viewBox="0 0 40 56"><path d="M20 2C10 2 2 10 2 20c0 13 18 34 18 34s18-21 18-34C38 10 30 2 20 2z" fill="#e0453a" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="7" fill="#fff"/></svg>
         </div>
         <iframe title="Carte OpenStreetMap : 1 rue de la Légion d'Honneur, 75007 Paris" loading="lazy"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=2.3206%2C48.8570%2C2.3326%2C48.8630&layer=mapnik&marker=48.8600%2C2.3266"></iframe>
+          src="https://www.openstreetmap.org/export/embed.html?bbox=2.3206%2C48.8570%2C2.3326%2C48.8630&amp;layer=mapnik&amp;marker=48.8600%2C2.3266"></iframe>
       </div>
     </div>
   </section>
@@ -271,16 +273,16 @@
         <div class="reseaux">
           <!-- Remplace les liens (href) par tes vrais comptes -->
           <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)" data-aria-fr="Instagram (nouvel onglet)" data-aria-en="Instagram (opens in a new tab)">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" class="plein"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" class="plein"/></svg>
           </a>
           <a href="https://wa.me/33600000000" target="_blank" rel="noopener" aria-label="WhatsApp (nouvel onglet)" data-aria-fr="WhatsApp (nouvel onglet)" data-aria-en="WhatsApp (opens in a new tab)">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.1-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2.1z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.1-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2.1z"/></svg>
           </a>
           <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)" data-aria-fr="Facebook (nouvel onglet)" data-aria-en="Facebook (opens in a new tab)">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h2.2V5H13.5C11.3 5 10 6.4 10 8.6V11H8v3h2v6h3v-6h2.3l.5-3H13V8.9c0-.6.2-.9 1-.9z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.2V5H13.5C11.3 5 10 6.4 10 8.6V11H8v3h2v6h3v-6h2.3l.5-3H13V8.9c0-.6.2-.9 1-.9z"/></svg>
           </a>
           <a href="mailto:contact@exemple.fr" aria-label="Nous écrire par e-mail" data-aria-fr="Nous écrire par e-mail" data-aria-en="Email us">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>
           </a>
         </div>
       </div>
