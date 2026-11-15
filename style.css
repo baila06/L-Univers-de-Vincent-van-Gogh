@@ -901,7 +901,13 @@ html {
 .chemin svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
 
 /* Carte vierge (papier) qui se révèle en cercle depuis le repère */
-.plan-carte { position: relative; background: #ece7d8 repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 40px); }
+.plan-carte {
+  position: relative;
+  background-color: #ece7d8;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 40px);
+}
 
 .js .plan-carte iframe {
   clip-path: circle(0% at 50% 50%);
@@ -963,16 +969,19 @@ html {
    (logo, drapeau et hamburger restent visibles et flottent)
    ========================================================= */
 .navbar {
-  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, visibility 0s;
 }
 
+/* La barre devient invisible (et ne bloque plus les clics),
+   mais le logo et les boutons qu'elle contient restent visibles */
 .defile .navbar {
   background: transparent;
-  border-bottom-color: transparent;
-  pointer-events: none;            /* la zone vide ne bloque plus les clics */
+  border-bottom-style: none;
+  visibility: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, visibility 0s 0.4s;
 }
 .defile .logo,
-.defile .barre-droite { pointer-events: auto; }
+.defile .barre-droite { visibility: visible; }
 
 .defile .logo img { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
 
