@@ -289,17 +289,51 @@ creerChemin({ zone: 'chemin', svg: 'chemin-svg', section: 'plan', carte: '.plan-
   if (!burger || !menu) return;
   const racine = document.documentElement;
 
-  function ouvrir(oui) {
+  // Zones de la page rendues inactives quand le menu est ouvert (clavier + lecteur d'écran)
+  const derriere = [document.getElementById('contenu'), document.querySelector('.pied'),
+                    document.querySelector('.logo'), document.getElementById('lang-btn'),
+                    document.querySelector('.lien-evitement')].filter(Boolean);
+  const estOuvert = () => racine.classList.contains('menu-ouvert');
+
+  function ouvrir(oui, rendreFocus) {
     racine.classList.toggle('menu-ouvert', oui);
     burger.setAttribute('aria-expanded', oui);
+    majLibelleBurger();
+    derriere.forEach(el => { el.inert = oui; });
+    if (oui) {
+      // on attend la fin du "visibility: hidden" pour pouvoir placer le focus
+      setTimeout(() => { const l = menu.querySelector('a'); if (l) l.focus(); }, 60);
+    } else if (rendreFocus) {
+      burger.focus();
+    }
   }
 
-  burger.addEventListener('click', () => ouvrir(!racine.classList.contains('menu-ouvert')));
-  if (fond) fond.addEventListener('click', () => ouvrir(false));
+  burger.addEventListener('click', () => ouvrir(!estOuvert(), true));
+  if (fond) fond.addEventListener('click', () => ouvrir(false, true));
   // un clic sur un lien referme le menu (puis la page défile vers la section)
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => ouvrir(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') ouvrir(false); });
+  document.addEventListener('keydown', e => {
+    if (!estOuvert()) return;
+    if (e.key === 'Escape') { ouvrir(false, true); return; }
+    // Le focus reste dans le menu (+ bouton burger) tant qu'il est ouvert
+    if (e.key === 'Tab') {
+      const elems = [burger, ...menu.querySelectorAll('a')];
+      const premier = elems[0], dernier = elems[elems.length - 1];
+      if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+      else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+    }
+  });
 })();
+
+function majLibelleBurger() {
+  const burger = document.getElementById('burger');
+  if (!burger) return;
+  const ouvert = document.documentElement.classList.contains('menu-ouvert');
+  const fr = document.documentElement.lang !== 'en';
+  burger.setAttribute('aria-label', ouvert
+    ? (fr ? 'Fermer le menu' : 'Close menu')
+    : (fr ? 'Ouvrir le menu' : 'Open menu'));
+}
 
 
 /* =========================================================
@@ -327,6 +361,10 @@ const T = {
     erreurCreneau: 'Merci de choisir un créneau.',
     erreurPlaces: 'Il ne reste que {n} place(s) sur ce créneau.',
     ok: 'Réservation confirmée !',
+    titre: "L'Univers de Vincent van Gogh – Galerie virtuelle et œuvres (1853-1890)",
+    description: "Galerie virtuelle dédiée à Vincent van Gogh : découvrez La Nuit étoilée, Les Tournesols, La Chambre à Arles et d'autres chefs-d'œuvre, avec leur histoire, et réservez la Nocturne Van Gogh à Paris.",
+    oeuvreN: 'Œuvre {i} sur {n}',
+    langue: 'Switch to English',
     detail: '{nom}, {n} place(s) réservée(s) pour le {creneau}. Référence : {ref}.'
   },
   en: {
@@ -337,6 +375,10 @@ const T = {
     erreurCreneau: 'Please choose a time slot.',
     erreurPlaces: 'Only {n} seat(s) left on this slot.',
     ok: 'Booking confirmed!',
+    titre: 'The Universe of Vincent van Gogh – Virtual gallery and artworks (1853-1890)',
+    description: 'A virtual gallery dedicated to Vincent van Gogh: discover The Starry Night, Sunflowers, The Bedroom in Arles and other masterpieces with their stories, and book the Van Gogh Nocturne in Paris.',
+    oeuvreN: 'Artwork {i} of {n}',
+    langue: 'Passer en français',
     detail: '{nom}, {n} seat(s) booked for {creneau}. Reference: {ref}.'
   }
 };
@@ -357,6 +399,8 @@ const oeuvres = [
     src: 'oeuvres/nuit-etoilee.jpg',
     fr: 'La Nuit étoilée (1889)',
     en: 'The Starry Night (1889)',
+    altFr: "La Nuit étoilée de Van Gogh : un ciel nocturne tourbillonnant au-dessus d'un village endormi, avec un grand cyprès sombre au premier plan",
+    altEn: 'The Starry Night by Van Gogh: a swirling night sky above a sleeping village, with a tall dark cypress in the foreground',
     descFr: "Peinte en juin 1889 depuis la fenêtre de sa chambre à l'asile de Saint-Rémy-de-Provence, juste avant le lever du soleil. Le village est en grande partie imaginé, et le ciel tourbillonne en spirales lumineuses. Aujourd'hui conservée au MoMA, à New York.",
     descEn: "Painted in June 1889 from the window of his room at the Saint-Rémy-de-Provence asylum, just before sunrise. The village is largely imagined, and the sky swirls in luminous spirals. Today it is held at MoMA in New York."
   },
@@ -364,6 +408,8 @@ const oeuvres = [
     src: 'oeuvres/tournesols.jpg',
     fr: 'Les Tournesols (1888)',
     en: 'Sunflowers (1888)',
+    altFr: 'Les Tournesols de Van Gogh : un bouquet de tournesols jaunes, certains fanés, dans un vase sur fond jaune',
+    altEn: 'Sunflowers by Van Gogh: a bunch of yellow sunflowers, some wilting, in a vase against a yellow background',
     descFr: "Série réalisée à Arles en août 1888 pour décorer la chambre de son ami Gauguin dans la Maison jaune. Le jaune, éclatant et expressif, y devient le symbole de l'amitié et de la lumière du Midi. Plusieurs versions existent, dont une à la National Gallery de Londres et une au Musée Van Gogh d'Amsterdam.",
     descEn: "A series made in Arles in August 1888 to decorate his friend Gauguin's room in the Yellow House. The bold, expressive yellow becomes a symbol of friendship and the light of southern France. Several versions exist, including one at the National Gallery in London and one at the Van Gogh Museum in Amsterdam."
   },
@@ -371,6 +417,8 @@ const oeuvres = [
     src: 'oeuvres/chambre-arles.jpg',
     fr: 'La Chambre à Arles (1888)',
     en: 'The Bedroom in Arles (1888)',
+    altFr: 'La Chambre à Arles de Van Gogh : une petite chambre aux murs bleus, avec un lit en bois, deux chaises et des tableaux accrochés au mur',
+    altEn: 'The Bedroom in Arles by Van Gogh: a small room with blue walls, a wooden bed, two chairs and paintings on the wall',
     descFr: "Van Gogh peint sa propre chambre dans la Maison jaune, avec des aplats de couleurs pures et une perspective volontairement déformée. Il voulait y exprimer le repos et le calme. Il en a réalisé trois versions, conservées à Amsterdam, à Chicago et au Musée d'Orsay.",
     descEn: "Van Gogh paints his own bedroom in the Yellow House, using flat areas of pure colour and a deliberately distorted perspective. He wanted it to express rest and calm. He made three versions, held in Amsterdam, Chicago and the Musée d'Orsay."
   },
@@ -378,6 +426,8 @@ const oeuvres = [
     src: 'oeuvres/cafe-nuit.jpg',
     fr: 'Terrasse du café le soir (1888)',
     en: 'Café Terrace at Night (1888)',
+    altFr: "Terrasse du café le soir de Van Gogh : la terrasse éclairée en jaune d'un café sur une place pavée, sous un ciel bleu étoilé",
+    altEn: 'Café Terrace at Night by Van Gogh: the yellow-lit terrace of a café on a cobbled square, under a starry blue sky',
     descFr: "Peinte en septembre 1888 sur la place du Forum, à Arles. C'est la première toile où Van Gogh représente un ciel étoilé. Il peint la nuit sans utiliser de noir, avec des bleus profonds et le jaune chaud des lumières. Elle est conservée au musée Kröller-Müller, aux Pays-Bas.",
     descEn: "Painted in September 1888 on the Place du Forum in Arles. It is the first canvas in which Van Gogh depicts a starry sky. He paints the night without using black, with deep blues and the warm yellow of the lights. It is held at the Kröller-Müller Museum in the Netherlands."
   },
@@ -385,6 +435,8 @@ const oeuvres = [
     src: 'oeuvres/champ-ble.jpg',
     fr: 'Champ de blé aux corbeaux (1890)',
     en: 'Wheatfield with Crows (1890)',
+    altFr: "Champ de blé aux corbeaux de Van Gogh : un champ de blé doré sous un ciel bleu sombre et orageux, traversé par des corbeaux noirs et des chemins",
+    altEn: 'Wheatfield with Crows by Van Gogh: a golden wheat field under a dark stormy blue sky, crossed by black crows and paths',
     descFr: "Réalisée en juillet 1890 à Auvers-sur-Oise, c'est l'une de ses toutes dernières toiles. Un ciel sombre et orageux, des chemins qui s'égarent et des corbeaux en vol donnent à la scène une intensité dramatique. Elle est conservée au Musée Van Gogh d'Amsterdam.",
     descEn: "Made in July 1890 in Auvers-sur-Oise, it is one of his very last canvases. A dark, stormy sky, paths that lose themselves and crows in flight give the scene a dramatic intensity. It is held at the Van Gogh Museum in Amsterdam."
   },
@@ -392,6 +444,8 @@ const oeuvres = [
     src: 'oeuvres/autoportrait.jpg',
     fr: 'Autoportrait (1889)',
     en: 'Self-Portrait (1889)',
+    altFr: 'Autoportrait de Van Gogh : le peintre roux, de trois quarts, en veste bleue, sur un fond bleu animé de volutes',
+    altEn: 'Self-portrait by Van Gogh: the red-haired painter in three-quarter view, in a blue jacket, against a swirling blue background',
     descFr: "Peint à Saint-Rémy-de-Provence à l'automne 1889, cet autoportrait se détache sur un fond bleu animé de volutes. Van Gogh a réalisé de nombreux autoportraits pour étudier la couleur et exprimer son état intérieur. Cette version est conservée au Musée d'Orsay, à Paris.",
     descEn: "Painted in Saint-Rémy-de-Provence in autumn 1889, this self-portrait stands out against a blue background alive with swirls. Van Gogh made many self-portraits to study colour and express his inner state. This version is held at the Musée d'Orsay in Paris."
   }
@@ -407,7 +461,8 @@ function creerToile(i) {
   const img = document.createElement('img');
   img.className = 'toile';
   img.src = oeuvres[i].src;
-  img.alt = oeuvres[i].fr;
+  img.alt = lang === 'fr' ? oeuvres[i].altFr : oeuvres[i].altEn;
+  img.decoding = 'async';
   return img;
 }
 
@@ -415,6 +470,9 @@ function majLegende() {
   const o = oeuvres[index];
   legende.textContent = o[lang];
   description.textContent = lang === 'fr' ? o.descFr : o.descEn;
+  zone.setAttribute('aria-label', fmt(T[lang].oeuvreN, { i: index + 1, n: oeuvres.length }));
+  const toile = zone.querySelector('.toile');
+  if (toile) toile.alt = lang === 'fr' ? o.altFr : o.altEn;
 }
 
 // dir = 1 (flèche droite) ou -1 (flèche gauche)
@@ -422,6 +480,7 @@ function changer(dir) {
   if (enCours) return;
   enCours = true;
   const decalage = 320;
+  const mvt = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
   const ancienne = zone.querySelector('.toile');
   index = (index + dir + oeuvres.length) % oeuvres.length;
 
@@ -433,7 +492,7 @@ function changer(dir) {
     nouvelle.animate([
       { transform: `translateX(${-dir * decalage}px) rotate(${-dir * 8}deg)`, opacity: 0 },
       { transform: 'translateX(0) rotate(0deg)', opacity: 1 }
-    ], { duration: 600, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' })
+    ], { duration: 600 * mvt, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' })
       .finished.then(() => { enCours = false; });
   };
 
@@ -442,7 +501,7 @@ function changer(dir) {
     ancienne.animate([
       { transform: 'translateX(0) rotate(0deg)', opacity: 1 },
       { transform: `translateX(${dir * decalage}px) rotate(${dir * 8}deg)`, opacity: 0 }
-    ], { duration: 400, easing: 'ease-in', fill: 'forwards' })
+    ], { duration: 400 * mvt, easing: 'ease-in', fill: 'forwards' })
       .finished.then(() => { ancienne.remove(); apparition(); });
   } else {
     apparition();
@@ -451,6 +510,19 @@ function changer(dir) {
 
 document.getElementById('next').addEventListener('click', () => changer(1));
 document.getElementById('prev').addEventListener('click', () => changer(-1));
+// Flèches du clavier quand le focus est dans la galerie
+sectionGalerie.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); changer(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); changer(-1); }
+});
+zone.setAttribute('role', 'group');
+// Précharge les images des autres œuvres quand la galerie approche
+new IntersectionObserver((entrees, obs) => {
+  if (entrees[0].isIntersecting) {
+    oeuvres.forEach(o => { const im = new Image(); im.src = o.src; });
+    obs.disconnect();
+  }
+}, { rootMargin: '400px' }).observe(sectionGalerie);
 
 zone.appendChild(creerToile(index));
 majLegende();
@@ -524,7 +596,24 @@ if (form) {
     const id = selCreneau.value;
     const n = parseInt(document.getElementById('resa-places').value, 10);
 
-    if (!nom || !/^\S+@\S+\.\S+$/.test(email) || !n || n < 1 || n > 6) {
+    // Signale chaque champ invalide aux technologies d'assistance
+    const champs = {
+      'resa-nom': !!nom,
+      'resa-email': /^\S+@\S+\.\S+$/.test(email),
+      'resa-places': !!n && n >= 1 && n <= 6,
+      'resa-creneau': !!id
+    };
+    let premierInvalide = null;
+    for (const cle in champs) {
+      const champ = document.getElementById(cle);
+      champ.setAttribute('aria-invalid', champs[cle] ? 'false' : 'true');
+      if (champs[cle]) champ.removeAttribute('aria-describedby');
+      else champ.setAttribute('aria-describedby', 'resa-msg');
+      if (!champs[cle] && !premierInvalide) premierInvalide = champ;
+    }
+    if (premierInvalide) premierInvalide.focus();
+
+    if (!champs['resa-nom'] || !champs['resa-email'] || !champs['resa-places']) {
       return afficherMsg(T[lang].erreurChamps, false);
     }
     if (!id) return afficherMsg(T[lang].erreurCreneau, false);
@@ -553,16 +642,25 @@ renderCreneaux();
 // Découpe le paragraphe d'accueil en mots pour les faire apparaître un à un
 function decouperMots(el, vite) {
   if (!el) return;
-  const mots = el.textContent.trim().split(/\s+/);
+  const texte = el.textContent.trim();
+  const mots = texte.split(/\s+/);
   el.textContent = '';
+  // Texte complet pour les lecteurs d'écran (sinon ils liraient mot par mot)
+  const lu = document.createElement('span');
+  lu.className = 'sr-only';
+  lu.textContent = texte;
+  // Mots animés : purement visuels, masqués aux lecteurs d'écran
+  const visuel = document.createElement('span');
+  visuel.setAttribute('aria-hidden', 'true');
   mots.forEach((m, i) => {
     const s = document.createElement('span');
     s.className = 'mot' + (vite ? ' vite' : '');
     s.style.setProperty('--i', i);
     s.textContent = m;
-    el.appendChild(s);
-    if (i < mots.length - 1) el.appendChild(document.createTextNode(' '));
+    visuel.appendChild(s);
+    if (i < mots.length - 1) visuel.appendChild(document.createTextNode(' '));
   });
+  el.append(lu, visuel);
 }
 const introAccueil = document.querySelector('.hero-intro');
 decouperMots(introAccueil, false);
@@ -578,10 +676,22 @@ function appliquerLangue() {
   document.querySelectorAll('[data-ph-fr]').forEach(el => {
     el.placeholder = el.dataset[lang === 'fr' ? 'phFr' : 'phEn'];
   });
+  document.querySelectorAll('[data-aria-fr]').forEach(el => {
+    el.setAttribute('aria-label', el.dataset[lang === 'fr' ? 'ariaFr' : 'ariaEn']);
+  });
+  const iframe = document.querySelector('.plan-carte iframe');
+  if (iframe) iframe.title = lang === 'fr'
+    ? "Carte OpenStreetMap : 1 rue de la Légion d'Honneur, 75007 Paris"
+    : 'OpenStreetMap map: 1 rue de la Légion d\'Honneur, 75007 Paris';
+  document.title = T[lang].titre;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.content = T[lang].description;
+  btn.setAttribute('aria-label', T[lang].langue);
+  btn.setAttribute('lang', lang === 'fr' ? 'en' : 'fr');
+  majLibelleBurger();
   flag.src = lang === 'fr'
     ? 'https://flagcdn.com/w40/fr.png'
     : 'https://flagcdn.com/w40/gb.png';
-  flag.alt = lang === 'fr' ? 'Français' : 'English';
   decouperMots(introAccueil, true);
   majLegende();
   renderCreneaux();
