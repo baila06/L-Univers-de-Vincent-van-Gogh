@@ -390,13 +390,13 @@ const fmt = (txt, vars) => txt.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
    ========================================================= */
 /* ==========================================================
    >>> ICI : c'est ICI que tu ajoutes tes tableaux <<<
-   1. Mets l'image dans le dossier "oeuvres/"
+   1. Mets l'image dans le dossier "assets/img/oeuvres/"
    2. Ajoute un bloc ci-dessous : chemin + titre + description (FR et EN)
    (n'oublie pas la virgule entre les blocs, sauf après le dernier)
    ========================================================== */
 const oeuvres = [
   {
-    src: 'oeuvres/nuit-etoilee.jpg',
+    src: 'assets/img/oeuvres/nuit-etoilee.jpg',
     fr: 'La Nuit étoilée (1889)',
     en: 'The Starry Night (1889)',
     altFr: "La Nuit étoilée de Van Gogh : un ciel nocturne tourbillonnant au-dessus d'un village endormi, avec un grand cyprès sombre au premier plan",
@@ -405,7 +405,7 @@ const oeuvres = [
     descEn: "Painted in June 1889 from the window of his room at the Saint-Rémy-de-Provence asylum, just before sunrise. The village is largely imagined, and the sky swirls in luminous spirals. Today it is held at MoMA in New York."
   },
   {
-    src: 'oeuvres/tournesols.jpg',
+    src: 'assets/img/oeuvres/tournesols.jpg',
     fr: 'Les Tournesols (1888)',
     en: 'Sunflowers (1888)',
     altFr: 'Les Tournesols de Van Gogh : un bouquet de tournesols jaunes, certains fanés, dans un vase sur fond jaune',
@@ -414,7 +414,7 @@ const oeuvres = [
     descEn: "A series made in Arles in August 1888 to decorate his friend Gauguin's room in the Yellow House. The bold, expressive yellow becomes a symbol of friendship and the light of southern France. Several versions exist, including one at the National Gallery in London and one at the Van Gogh Museum in Amsterdam."
   },
   {
-    src: 'oeuvres/chambre-arles.jpg',
+    src: 'assets/img/oeuvres/chambre-arles.jpg',
     fr: 'La Chambre à Arles (1888)',
     en: 'The Bedroom in Arles (1888)',
     altFr: 'La Chambre à Arles de Van Gogh : une petite chambre aux murs bleus, avec un lit en bois, deux chaises et des tableaux accrochés au mur',
@@ -423,7 +423,7 @@ const oeuvres = [
     descEn: "Van Gogh paints his own bedroom in the Yellow House, using flat areas of pure colour and a deliberately distorted perspective. He wanted it to express rest and calm. He made three versions, held in Amsterdam, Chicago and the Musée d'Orsay."
   },
   {
-    src: 'oeuvres/cafe-nuit.jpg',
+    src: 'assets/img/oeuvres/cafe-nuit.jpg',
     fr: 'Terrasse du café le soir (1888)',
     en: 'Café Terrace at Night (1888)',
     altFr: "Terrasse du café le soir de Van Gogh : la terrasse éclairée en jaune d'un café sur une place pavée, sous un ciel bleu étoilé",
@@ -432,7 +432,7 @@ const oeuvres = [
     descEn: "Painted in September 1888 on the Place du Forum in Arles. It is the first canvas in which Van Gogh depicts a starry sky. He paints the night without using black, with deep blues and the warm yellow of the lights. It is held at the Kröller-Müller Museum in the Netherlands."
   },
   {
-    src: 'oeuvres/champ-ble.jpg',
+    src: 'assets/img/oeuvres/champ-ble.jpg',
     fr: 'Champ de blé aux corbeaux (1890)',
     en: 'Wheatfield with Crows (1890)',
     altFr: "Champ de blé aux corbeaux de Van Gogh : un champ de blé doré sous un ciel bleu sombre et orageux, traversé par des corbeaux noirs et des chemins",
@@ -441,7 +441,7 @@ const oeuvres = [
     descEn: "Made in July 1890 in Auvers-sur-Oise, it is one of his very last canvases. A dark, stormy sky, paths that lose themselves and crows in flight give the scene a dramatic intensity. It is held at the Van Gogh Museum in Amsterdam."
   },
   {
-    src: 'oeuvres/autoportrait.jpg',
+    src: 'assets/img/oeuvres/autoportrait.jpg',
     fr: 'Autoportrait (1889)',
     en: 'Self-Portrait (1889)',
     altFr: 'Autoportrait de Van Gogh : le peintre roux, de trois quarts, en veste bleue, sur un fond bleu animé de volutes',
