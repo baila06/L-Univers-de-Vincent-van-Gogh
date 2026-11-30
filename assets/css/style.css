@@ -1140,3 +1140,44 @@ iframe:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .lien-evitement { transition: none; }
 }
+
+/* =========================================================
+   ADAPTATION SMARTPHONE
+   (ne s'applique qu'aux petits écrans : l'affichage ordinateur reste identique)
+   ========================================================= */
+@media (max-width: 800px) {
+  /* Hauteur réelle de l'écran : la barre d'adresse du navigateur ne coupe plus le bas des sections */
+  @supports (min-height: 100svh) {
+    .hero, .galerie, .evenement { min-height: 100svh; }
+  }
+
+  /* Réservation : les champs ne doivent plus élargir la carte au-delà de l'écran */
+  .evenement { padding-left: 16px; padding-right: 16px; }
+  .evt-zone, .evt-carte, .evt-info, .evt-form { min-width: 0; }
+  .evt-form input,
+  .evt-form select { width: 100%; min-width: 0; max-width: 100%; }
+  .evt-form select { text-overflow: ellipsis; }
+  .evt-info h2 { font-size: 28px; }
+
+  /* Zones tactiles d'au moins 44 px (recommandation d'accessibilité) */
+  .flag { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .pied a { display: inline-block; padding: 12px 0; }
+  .pied p { margin-bottom: 0; }
+  .menu-mail { display: inline-flex; align-items: center; min-height: 44px; }
+  .plan-lien { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Petits textes un peu plus lisibles */
+  .evt-badge, .resa-demo, .pied-copy { font-size: 14px; }
+}
+
+@media (max-width: 700px) {
+  /* Galerie : les flèches restaient hors de l'écran (décalées de 90 px), elles se placent à côté du chevalet */
+  .js #prev, .js #next { left: 0; }
+  .galerie { padding-left: 8px; padding-right: 8px; column-gap: 6px; }
+  .fleche { width: 44px; height: 44px; padding: 6px; }
+}
+
+@media (max-width: 480px) {
+  /* Chevalet un peu plus petit pour laisser la place aux flèches sur les écrans étroits (320 px) */
+  .chevalet { height: min(48vh, 360px); }
+}
